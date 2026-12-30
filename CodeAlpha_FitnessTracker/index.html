@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack | Fitness Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <h2>Fit<span>Track.</span></h2>
+        <p>Your daily fitness companion</p>
+    </header>
+
+    <main class="container">
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">YOUR FITNESS DASHBOARD</p>
+                <h1>Stay active. Stay healthy.</h1>
+                <p>Track your daily activity and reach your fitness goals.</p>
+            </div>
+            <div class="date" id="todayDate"></div>
+        </section>
+
+        <section class="stats">
+            <article class="card">
+                <p>Today's Steps</p>
+                <h2 id="totalSteps">0</h2>
+                <span>Steps completed</span>
+            </article>
+            <article class="card">
+                <p>Calories Burned</p>
+                <h2 id="totalCalories">0</h2>
+                <span>kcal burned</span>
+            </article>
+            <article class="card">
+                <p>Workout Time</p>
+                <h2 id="totalMinutes">0</h2>
+                <span>Minutes active</span>
+            </article>
+        </section>
+
+        <section class="card goal-card">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DAILY TARGET</p>
+                    <h2>Step Goal</h2>
+                </div>
+                <strong id="goalText">0 / 10,000</strong>
+            </div>
+            <div class="progress-track">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <p id="goalMessage">Start moving towards your daily goal!</p>
+        </section>
+
+        <section class="content-grid">
+            <div class="card">
+                <p class="eyebrow">NEW ACTIVITY</p>
+                <h2>Add Workout</h2>
+
+                <form id="activityForm">
+                    <label for="activityType">Activity</label>
+                    <select id="activityType" required>
+                        <option value="Walking">Walking</option>
+                        <option value="Running">Running</option>
+                        <option value="Cycling">Cycling</option>
+                        <option value="Gym Workout">Gym Workout</option>
+                        <option value="Yoga">Yoga</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <label for="steps">Steps</label>
+                    <input type="number" id="steps" min="0" value="0" required>
+
+                    <label for="calories">Calories Burned</label>
+                    <input type="number" id="calories" min="0" required placeholder="Example: 150">
+
+                    <label for="duration">Duration (minutes)</label>
+                    <input type="number" id="duration" min="1" required placeholder="Example: 30">
+
+                    <button type="submit">+ Add Activity</button>
+                </form>
+                <p id="formMessage" class="message"></p>
+            </div>
+
+            <div class="card">
+                <p class="eyebrow">YOUR ACTIVITY</p>
+                <h2>Recent Workouts</h2>
+                <div id="activityList" class="activity-list">
+                    <p class="empty">No activities added yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card weekly-card">
+            <p class="eyebrow">WEEKLY OVERVIEW</p>
+            <h2>Steps This Week</h2>
+            <div id="weeklyChart" class="weekly-chart"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 FitTrack. Keep moving forward.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
